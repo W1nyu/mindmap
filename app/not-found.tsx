@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { Icon } from "@/components/icon";
 
 export default function NotFound() {
-  return <div className="empty-state">
-    <h1 className="page-title">지도에 없는 길이에요</h1>
-    <p className="page-description">주소가 바뀌었거나 잘못 입력된 것 같아요. 홈이나 결과 화면에서 다시 시작해 보세요.</p>
-    <div className="hero-actions"><Link href="/" className="button button-primary">홈으로 <Icon name="arrow" size={17} /></Link><Link href="/results" className="text-link">결과 보기 <Icon name="chevron" size={14} /></Link></div>
-  </div>;
+  return <section className="empty-result" aria-labelledby="not-found-title">
+    <h1 id="not-found-title">없는 페이지예요</h1>
+    <div className="action-row">
+      <Link href="/" className="btn btn-primary">홈으로</Link>
+      <Link href="/questions" className="text-action">검사</Link>
+    </div>
+  </section>;
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/icon";
+import { QuadrantMark } from "@/components/quadrant-mark";
 import { Questionnaire } from "@/components/questionnaire";
 import { assessmentModules, formLabels, isFormId, isModuleId, moduleIds } from "@/data/modules";
 
@@ -26,12 +27,13 @@ export default async function ModuleQuestionsPage({ params, searchParams }: {
   const assessment = assessmentModules[id];
   const current = assessment.forms[form];
   const other = form === "brief" ? "deep" : "brief";
-  return <div className="question-page">
-    <Link href="/questions" className="text-link back-link"><Icon name="chevron" size={14} style={{ transform: "rotate(180deg)" }} /> 검사 목록</Link>
-    <h1 className="page-title">{assessment.title} <span className="form-chip">{formLabels[form]}</span></h1>
-    <p className="page-description">{current.name} · {current.instrument.items.length}문항 · 약 {current.estimatedMinutes}분 · {current.citation}</p>
-    <p className="form-switch"><Link className="text-link" href={`/questions/${id}?form=${other}`}>{formLabels[other]}({assessment.forms[other].instrument.items.length}문항)로 바꾸기</Link></p>
+  return <>
+    <header className="q-head">
+      <Link href="/questions" className="back-link"><Icon name="chevron" size={16} style={{ transform: "rotate(180deg)" }} />검사 목록</Link>
+      <div className="result-title"><QuadrantMark id={id} size={26} /><h1>{assessment.title}</h1></div>
+      <p className="result-meta"><span>{formLabels[form]} · {current.name} · {current.instrument.items.length}문항</span><Link className="text-action" href={`/questions/${id}?form=${other}`}>{formLabels[other]} {assessment.forms[other].instrument.items.length}문항</Link></p>
+      <p className="q-cite">{current.citation}</p>
+    </header>
     <Questionnaire key={form} moduleId={id} form={form} />
-    <p className="quiet-note">결과는 진단이 아닌 경향이에요. 응답은 이 브라우저에만 저장돼요.</p>
-  </div>;
+  </>;
 }

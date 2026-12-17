@@ -44,7 +44,7 @@ export type WellbeingBandId = "steady" | "low" | "veryLow";
  * 50 이하는 웰빙이 낮은 편, 28 이하는 더 자세한 상담·평가를 권하는 기준점입니다. 진단 기준이 아닙니다.
  */
 export const wellbeingBands: readonly { id: WellbeingBandId; max: number; label: string; text: string }[] = [
-  { id: "veryLow", max: 28, label: "많이 지쳐 있던 시기", text: "기운과 즐거움이 많이 줄어 있었던 것 같아요. 이런 상태가 이어진다면 믿을 만한 사람이나 전문가와 나눠 보기를 권해요. 진단이 아니라 도움을 구해 볼 만한 신호예요." },
+  { id: "veryLow", max: 28, label: "많이 지쳐 있던 시기", text: "기운과 즐거움이 많이 줄어 있었던 것 같아요. 이런 상태가 이어진다면 믿을 만한 사람이나 전문가와 나눠 보기를 권해요." },
   { id: "low", max: 50, label: "기운이 낮았던 시기", text: "기운이 평소보다 낮았던 편으로 보여요. 잠, 쉼, 사람과의 연결처럼 회복을 돕는 것들을 조금 더 챙겨 볼 때예요." },
   { id: "steady", max: 100, label: "비교적 잘 지낸 시기", text: "기분과 활력이 비교적 유지된 편이에요. 지금 나를 받쳐 주는 것을 알아 두면 힘든 시기에 다시 꺼내 쓸 수 있어요." },
 ];

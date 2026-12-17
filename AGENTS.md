@@ -21,4 +21,4 @@ mindmap is a self-understanding tool, not a clinical diagnostic service.
 ## UX
 - Avoid language that shames or pathologizes users.
 - Show strengths together with possible difficulties.
-- Always explain that psychological results are tendencies, not diagnoses.
+- Write interpretation sentences themselves as tendencies (e.g. "~한 편이에요"); do not add separate "not a diagnosis" or "just a tendency" disclaimer lines.

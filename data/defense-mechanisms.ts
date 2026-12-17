@@ -55,4 +55,3 @@ export function tierMeta(id: DefenseTierId): DefenseTierMeta {
   return defenseTiers.find((tier) => tier.id === id)!;
 }
 
-export const defenseMeasurementNote = "방어기제는 상당 부분 의식하지 못한 채 작동해요. 이 결과는 ‘내가 알아차린 나의 방식’에 가깝습니다.";
